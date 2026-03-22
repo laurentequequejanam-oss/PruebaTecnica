@@ -1,0 +1,94 @@
+﻿@{
+    ViewData["Title"] = "Iniciar Sesión";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Gestión de Usuarios</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        body {
+            background: linear-gradient(135deg, #d4d4d4 0%, #f0f0f0 100%);
+            background-color: #e8e8e8;
+        }
+        .header-bar {
+            background-color: #8B0000;
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .login-card {
+            max-width: 400px;
+            margin: 80px auto;
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .btn-ingresar {
+            background-color: #1a73e8;
+            color: white;
+            width: 100%;
+        }
+        .btn-ingresar:hover {
+            background-color: #1558b0;
+            color: white;
+        }
+        .footer-bar {
+            background-color: #8B0000;
+            color: white;
+            padding: 8px 20px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header-bar">
+        <span><strong>CEPLAN</strong></span>
+        <span>?</span>
+    </div>
+
+    <div class="login-card">
+        <h5 class="text-center mb-4">Gestión de usuarios</h5>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger">@ViewBag.Error</div>
+        }
+
+        <form method="post" action="/Account/Login">
+            <div class="mb-3">
+                <label class="form-label">Usuario</label>
+                <input type="text" name="username" class="form-control" placeholder="Ingresar usuario" required />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Contraseña</label>
+                <input type="password" name="password" class="form-control" placeholder="Ingresar contraseña" required />
+            </div>
+            <div class="mb-3 text-end">
+                <a href="#" class="text-primary" style="font-size:13px;">¿Olvidó su contraseña?</a>
+            </div>
+            <button type="submit" class="btn btn-ingresar">Ingresar</button>
+        </form>
+
+        <div class="mt-4 text-center" style="font-size:13px;">
+            <span>¿Necesita ayuda? </span>
+            <a href="#">contáctese con el área de soporte</a>
+        </div>
+    </div>
+
+    <div class="footer-bar">
+        PERÚ | Centro Nacional de Planeamiento Estratégico
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
